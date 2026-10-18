@@ -9,7 +9,8 @@
 body {
   font-family: 'Medula One', cursive;
   font-size: 1.2em;
-  background: -webkit-linear-gradient(top, #FFF 10%, #CCC 80%,#888 100%)
+  background: -webkit-linear-gradient(top, #FFF 10%, #CCC 80%,#888 100%);
+  color: black;
 }
 
 #announcements {
