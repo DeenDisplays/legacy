@@ -1,5 +1,14 @@
+function isDaylightSavingTime(date) {
+    const checkDate = date || new Date();
+    const jan = new Date(checkDate.getFullYear(), 0, 1);
+    const jul = new Date(checkDate.getFullYear(), 6, 1);
+    const stdTimezoneOffset = Math.max(jan.getTimezoneOffset(), jul.getTimezoneOffset());
+    const noon = new Date(checkDate.getFullYear(), checkDate.getMonth(), checkDate.getDate(), 12, 0, 0);
+    return noon.getTimezoneOffset() < stdTimezoneOffset;
+}
+
 function adjustIshaTime(times, ishaFixedHour, ishaFixedMinute) {
-    if (ishaFixedHour === undefined || ishaFixedMinute === undefined) {
+    if (ishaFixedHour == null || ishaFixedMinute == null) {
         return times;
     }
 
@@ -12,7 +21,7 @@ function adjustIshaTime(times, ishaFixedHour, ishaFixedMinute) {
 }
 
 function adjustAsrTime(iqaamahTimes, adhanTimes, asrFixedHour, asrFixedMinute) {
-    if (asrFixedHour === undefined || asrFixedMinute === undefined) {
+    if (asrFixedHour == null || asrFixedMinute == null) {
         return iqaamahTimes;
     }
 
@@ -33,7 +42,21 @@ function adjustAsrTime(iqaamahTimes, adhanTimes, asrFixedHour, asrFixedMinute) {
     return iqaamahTimes;
 }
 
+function adjustDhuhrTime(times, dhuhrFixedHour, dhuhrFixedMinute, date) {
+    if (dhuhrFixedHour == null || dhuhrFixedMinute == null) {
+        return times;
+    }
+
+    if (!isDaylightSavingTime(date)) {
+        const displayHour = dhuhrFixedHour > 12 ? dhuhrFixedHour - 12 : (dhuhrFixedHour === 0 ? 12 : dhuhrFixedHour);
+        times.dhuhr = displayHour + ":" + (dhuhrFixedMinute < 10 ? '0' : '') + dhuhrFixedMinute + " PM";
+    }
+    return times;
+}
+
 var PrayerUtils = {
+    isDaylightSavingTime: isDaylightSavingTime,
     adjustIshaTime: adjustIshaTime,
-    adjustAsrTime: adjustAsrTime
+    adjustAsrTime: adjustAsrTime,
+    adjustDhuhrTime: adjustDhuhrTime
 };

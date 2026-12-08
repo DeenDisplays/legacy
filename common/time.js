@@ -62,8 +62,8 @@ function refreshDaily() {
   }
 }
 
-function setTimes(coordinates, timezone, offset, givenMethod, ishaFixedHour, ishaFixedMinute, asrFixedHour, asrFixedMinute) {
-  var method = (typeof givenMethod == 'undefined') ? 'ISNA' : givenMethod;
+function setTimes(coordinates, timezone, offset, givenMethod, ishaFixedHour, ishaFixedMinute, asrFixedHour, asrFixedMinute, dhuhrFixedHour, dhuhrFixedMinute) {
+  var method = (givenMethod == null) ? 'ISNA' : givenMethod;
   var PT = new PrayTimes(method);
   var date = new Date();
 
@@ -79,9 +79,12 @@ function setTimes(coordinates, timezone, offset, givenMethod, ishaFixedHour, ish
   times = adjustIshaTime(times, ishaFixedHour, ishaFixedMinute);
 
   // If fixed Asr time parameters are provided and the current day is Friday, adjust Asr iqaamah accordingly.
-  if (date.getDay() == 5 && typeof asrFixedHour !== 'undefined' && typeof asrFixedMinute !== 'undefined') {
+  if (date.getDay() == 5 && asrFixedHour != null && asrFixedMinute != null) {
     times = adjustAsrTime(times, athanTimes, asrFixedHour, asrFixedMinute);
   }
+
+  // If fixed Dhuhr time parameters are provided, fix Dhuhr iqamah time during standard time.
+  times = adjustDhuhrTime(times, dhuhrFixedHour, dhuhrFixedMinute, date);
   
 
   prayers.map(p => $("#" + p + "Time").html(times[p].toUpperCase()));

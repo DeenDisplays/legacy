@@ -12,6 +12,8 @@ function fillCalendar(date, hijriMonth) {
     var offsets = {"fajr":25, "dhuhr":20, "asr":20, "maghrib":10, "isha":10};
     const ishaFixedHour = 7;
     const ishaFixedMinute = 0;
+    const dhuhrFixedHour = 12;
+    const dhuhrFixedMinute = 30;
 
     var PT = new PrayTimes('ISNA');
     var iqaamahPT = new PrayTimes('ISNA');
@@ -32,6 +34,8 @@ function fillCalendar(date, hijriMonth) {
         if (date.getDay() == 5) { // Friday
             iqaamahTimes.dhuhr = '1:00 pm';
             iqaamahTimes = PrayerUtils.adjustAsrTime(iqaamahTimes, times, 14, 40); // 2:40 PM
+        } else {
+            iqaamahTimes = PrayerUtils.adjustDhuhrTime(iqaamahTimes, dhuhrFixedHour, dhuhrFixedMinute, date);
         }
 
         iqaamahTimes = PrayerUtils.adjustIshaTime(iqaamahTimes, ishaFixedHour, ishaFixedMinute);
