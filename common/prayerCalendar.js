@@ -34,9 +34,9 @@ function fillCalendar(date, hijriMonth) {
         if (date.getDay() == 5) { // Friday
             iqaamahTimes.dhuhr = '1:00 pm';
             iqaamahTimes = PrayerUtils.adjustAsrTime(iqaamahTimes, times, 14, 40); // 2:40 PM
-        } else {
+        } /*else {
             iqaamahTimes = PrayerUtils.adjustDhuhrTime(iqaamahTimes, dhuhrFixedHour, dhuhrFixedMinute, date);
-        }
+        }*/
 
         iqaamahTimes = PrayerUtils.adjustIshaTime(iqaamahTimes, ishaFixedHour, ishaFixedMinute);
         addCell(row, i);
